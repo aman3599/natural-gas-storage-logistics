@@ -1,5 +1,7 @@
 # CommodityFlow — natural gas storage and transportation economics
 
+[![C++ Build and Tests](https://github.com/aman3599/natural-gas-storage-logistics/actions/workflows/ci.yml/badge.svg)](https://github.com/aman3599/natural-gas-storage-logistics/actions/workflows/ci.yml)
+
 An early-stage personal research prototype in C++17 exploring how physical constraints affect the economics of temporal and regional gas price spreads. My interest comes from trading energy derivatives and modelling battery storage in US power markets. My computer science degree included C++ coursework and projects; most of my professional quantitative work has been in Python. This project is a way to connect that academic programming foundation with practical market modelling. The initial implementation was developed with AI assistance. All inputs are synthetic; this is not a production system or a trading recommendation.
 
 ## Run
