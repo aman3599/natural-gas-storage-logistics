@@ -1,0 +1,5 @@
+scenario,route,volume,margin,profit
+base,A,60000.00,1.65,99000.00
+base,B,40000.00,1.25,50000.00
+outage,A,0.00,1.65,0.00
+outage,B,80000.00,1.25,100000.00
