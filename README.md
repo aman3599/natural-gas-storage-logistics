@@ -43,4 +43,4 @@ The outage reduces profit by $49,000 because cheap supply is lost and replacemen
 
 ## Limitations
 
-No live data, losses, fixed reservation fees, pressure constraints, shared pipeline edges, stochastic valuation or joint optimization. Discounting is fixed; explicit inventory financing and FX risk are not modelled. Thresholds are illustrative rather than calibrated. The two modules are independent. The initial code was generated with AI assistance; the roadmap is intended for hands-on review, validation and extension. Local Linux build and tests passed; remote CI and macOS builds are not yet verified.
+No live data, losses, fixed reservation fees, pressure constraints, shared pipeline edges, stochastic valuation or joint optimization. Discounting is fixed; explicit inventory financing and FX risk are not modelled. Thresholds are illustrative rather than calibrated. The two modules are independent. The initial code was generated with AI assistance; the roadmap is intended for hands-on review, validation and extension.
