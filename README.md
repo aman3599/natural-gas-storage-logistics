@@ -19,9 +19,59 @@ The executable writes storage and transport CSVs. The curve file is ordered by p
 
 ## Method
 
-**Storage:** Start empty. Buy at prices <= $3.10/MMBtu, sell at prices >= $4.00/MMBtu, otherwise hold. Override the thresholds when necessary to ensure the facility can be emptied by the end. Capacity is 100,000 MMBtu and injection/withdrawal limits are 25,000 MMBtu per period. Each transaction costs $0.05/MMBtu; discount rate is 0.4% per period. For signed inventory change q (positive for injection), cash flow is -price*q - fee*abs(q), discounted by (1+r)^t. This is a feasible heuristic, not optimal intrinsic valuation.
 
-**Transportation:** Rank independent direct routes by delivered cost (origin price + tariff). Allocate positive-margin volume up to route capacity and remaining destination demand. This greedy rule is optimal for this restricted single-destination, independent-route model, not a general network. Route A: origin $2.50, tariff $0.35, capacity 60,000; B: $3.00, $0.25, 80,000. Destination price $4.50, demand ceiling 100,000 MMBtu. The outage sets A capacity to zero.
+### Storage
+
+**Dispatch rules:**
+- Start with empty inventory.
+- **Buy:** Price ≤ $3.10/MMBtu.
+- **Sell:** Price ≥ $4.00/MMBtu.
+- **Hold:** Otherwise.
+- Override thresholds when necessary to ensure the facility is emptied by the end of the valuation horizon.
+
+**Model parameters:**
+
+| Parameter | Value |
+|---|---:|
+| Storage capacity | 100,000 MMBtu |
+| Injection limit | 25,000 MMBtu/period |
+| Withdrawal limit | 25,000 MMBtu/period |
+| Transaction cost | $0.05/MMBtu |
+| Discount rate | 0.4% per period |
+
+
+For signed inventory change q<sub>t</sub> (positive for injection,
+negative for withdrawal), the cash flow is:
+
+**CF<sub>t</sub> = −P<sub>t</sub> × q<sub>t</sub> − f × |q<sub>t</sub>|**
+
+Discounted cash flow:
+
+**DCF<sub>t</sub> = CF<sub>t</sub> / (1 + r)<sup>t</sup>**
+
+This is a feasible heuristic, not an optimal intrinsic valuation.
+
+### Transportation
+
+**Allocation rules:**
+- Rank independent direct routes by delivered cost (origin price + tariff).
+- Allocate positive-margin volume up to route capacity and remaining destination demand.
+
+**Route parameters:**
+
+| Route | Origin Price ($/MMBtu) | Tariff ($/MMBtu) | Capacity (MMBtu) |
+|---|---:|---:|---:|
+| A | 2.50 | 0.35 | 60,000 |
+| B | 3.00 | 0.25 | 80,000 |
+
+**Destination parameters:**
+- **Destination price:** $4.50/MMBtu
+- **Demand ceiling:** 100,000 MMBtu
+
+**Outage scenario:** Set Route A's capacity to zero.
+
+The greedy allocation rule is optimal for this restricted single-destination, independent-route model, but not for a general transportation network.
+
 
 ## Example results
 
